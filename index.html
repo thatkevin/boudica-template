@@ -16,7 +16,7 @@ title: Boudica Festival — A Tin Music and Arts Project
       Boudica<br><span class="text-boudica">Festival</span>
     </h1>
     <p class="text-xl text-zinc-200 max-w-2xl leading-relaxed mb-8">
-      {% if site.data.snippets.boudica_hero_intro %}{{ site.data.snippets.boudica_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Celebrating emerging women and non-binary musicians across all genres. Firmly on the frontline in the fight against inequality in the music industry. Est. Coventry 2017.{% endif %}
+      {% editable "boudica_hero_intro" %}{% if site.data.snippets.boudica_hero_intro %}{{ site.data.snippets.boudica_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Celebrating emerging women and non-binary musicians across all genres. Firmly on the frontline in the fight against inequality in the music industry. Est. Coventry 2017.{% endif %}{% endeditable %}
     </p>
     <div class="flex flex-wrap gap-3">
       <a href="#programme" class="bg-boudica text-black text-sm font-black px-6 py-3 rounded hover:opacity-90 transition-opacity">See the line-up</a>
@@ -28,10 +28,10 @@ title: Boudica Festival — A Tin Music and Arts Project
 <!-- About -->
 <section id="about" class="py-16 px-4 sm:px-6 bg-zinc-950">
   <div class="max-w-screen-xl mx-auto max-w-2xl">
-    <h2 class="text-3xl font-black tracking-tight mb-6">{% if site.data.snippets.boudica_about_heading %}{{ site.data.snippets.boudica_about_heading.body }}{% else %}Music without barriers{% endif %}</h2>
-    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% if site.data.snippets.boudica_about_p1 %}{{ site.data.snippets.boudica_about_p1.body }}{% else %}Boudica Festival was founded in Coventry in 2017 with a simple belief: that women and non-binary artists deserve equal space on stage. Seven years on, that mission hasn't changed.{% endif %}</p>
-    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% if site.data.snippets.boudica_about_p2 %}{{ site.data.snippets.boudica_about_p2.body }}{% else %}Each year Boudica brings together emerging and established artists from across the UK and beyond, across rock, folk, electronic, jazz, and everything in between.{% endif %}</p>
-    <p class="text-sm text-zinc-400 leading-relaxed">{% if site.data.snippets.boudica_about_p3 %}{{ site.data.snippets.boudica_about_p3.body }}{% else %}The festival is run by <a href="https://the-tin.gigkit.site" class="text-boudica hover:underline">The Tin</a> as part of our commitment to making Coventry's music scene more inclusive, representative, and just plain better.{% endif %}</p>
+    <h2 class="text-3xl font-black tracking-tight mb-6">{% editable "boudica_about_heading" %}{% if site.data.snippets.boudica_about_heading %}{{ site.data.snippets.boudica_about_heading.body }}{% else %}Music without barriers{% endif %}{% endeditable %}</h2>
+    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% editable "boudica_about_p1" %}{% if site.data.snippets.boudica_about_p1 %}{{ site.data.snippets.boudica_about_p1.body }}{% else %}Boudica Festival was founded in Coventry in 2017 with a simple belief: that women and non-binary artists deserve equal space on stage. Seven years on, that mission hasn't changed.{% endif %}{% endeditable %}</p>
+    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% editable "boudica_about_p2" %}{% if site.data.snippets.boudica_about_p2 %}{{ site.data.snippets.boudica_about_p2.body }}{% else %}Each year Boudica brings together emerging and established artists from across the UK and beyond, across rock, folk, electronic, jazz, and everything in between.{% endif %}{% endeditable %}</p>
+    <p class="text-sm text-zinc-400 leading-relaxed">{% editable "boudica_about_p3" %}{% if site.data.snippets.boudica_about_p3 %}{{ site.data.snippets.boudica_about_p3.body }}{% else %}The festival is run by <a href="https://the-tin.gigkit.site" class="text-boudica hover:underline">The Tin</a> as part of our commitment to making Coventry's music scene more inclusive, representative, and just plain better.{% endif %}{% endeditable %}</p>
   </div>
 </section>
 
@@ -43,7 +43,7 @@ title: Boudica Festival — A Tin Music and Arts Project
     <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-10">{{ site.data.settings.display.artists_label | default: "Line-up" }}</h2>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-zinc-900">
       {% for artist in site.data.artists %}
-      <a href="/artists/{{ artist.slug }}/" class="group relative aspect-square overflow-hidden bg-zinc-950">
+      {% editable_record "artist" artist.id %}<a href="/artists/{{ artist.slug }}/" class="group relative aspect-square overflow-hidden bg-zinc-950">
         {% if artist.photo %}
         <img src="{{ artist.photo.square | default: artist.photo.medium }}" alt="{{ artist.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
         {% else %}
@@ -53,7 +53,7 @@ title: Boudica Festival — A Tin Music and Arts Project
           {% if artist.status == "upcoming" %}<span class="block text-[9px] font-black uppercase tracking-widest text-boudica mb-0.5">Announced</span>{% endif %}
           <p class="text-sm font-bold text-white group-hover:text-boudica transition-colors leading-tight">{{ artist.name }}</p>
         </div>
-      </a>
+      </a>{% endeditable_record %}
       {% endfor %}
     </div>
   </div>
@@ -139,8 +139,8 @@ title: Boudica Festival — A Tin Music and Arts Project
 <section class="py-16 px-4 sm:px-6 bg-zinc-900 border-t border-zinc-800">
   <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row gap-8 items-center">
     <div class="flex-1">
-      <h2 class="text-2xl font-black tracking-tight mb-3">{% if site.data.snippets.boudica_support_heading %}{{ site.data.snippets.boudica_support_heading.body }}{% else %}Boudica is only possible because of your support{% endif %}</h2>
-      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% if site.data.snippets.boudica_support_body %}{{ site.data.snippets.boudica_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants, and fundraising to run festivals like Boudica. If you believe in equal representation in music, please consider supporting us.{% endif %}</p>
+      <h2 class="text-2xl font-black tracking-tight mb-3">{% editable "boudica_support_heading" %}{% if site.data.snippets.boudica_support_heading %}{{ site.data.snippets.boudica_support_heading.body }}{% else %}Boudica is only possible because of your support{% endif %}{% endeditable %}</h2>
+      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% editable "boudica_support_body" %}{% if site.data.snippets.boudica_support_body %}{{ site.data.snippets.boudica_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants, and fundraising to run festivals like Boudica. If you believe in equal representation in music, please consider supporting us.{% endif %}{% endeditable %}</p>
     </div>
     <div class="flex flex-col gap-3 flex-shrink-0">
       <a href="https://the-tin.gigkit.site/#support" class="bg-tin-red text-white text-sm font-black px-8 py-3 rounded hover:bg-[#c0474d] transition-colors text-center">Donate to The Tin</a>
