@@ -11,7 +11,7 @@ title: Boudica Festival — A Tin Music and Arts Project
        class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
   <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30"></div>
   <div class="relative max-w-screen-xl mx-auto px-4 sm:px-6 py-28 sm:py-40">
-    <p class="text-[11px] tracking-[0.25em] uppercase text-boudica mb-5 font-bold">A Tin Music and Arts Project · Est. Coventry 2017</p>
+    <p class="text-[11px] tracking-[0.25em] uppercase text-boudica mb-5 font-bold">{% editable "boudica_hero_kicker" %}{{ site.data.snippets.boudica_hero_kicker.body | default: "A Tin Music and Arts Project · Est. Coventry 2017" }}{% endeditable %}</p>
     <h1 class="text-6xl sm:text-8xl font-black tracking-tight leading-[0.9] mb-6 uppercase text-white">
       Boudica<br><span class="text-boudica">Festival</span>
     </h1>
@@ -19,8 +19,8 @@ title: Boudica Festival — A Tin Music and Arts Project
       {% editable "boudica_hero_intro" %}{% if site.data.snippets.boudica_hero_intro %}{{ site.data.snippets.boudica_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Celebrating emerging women and non-binary musicians across all genres. Firmly on the frontline in the fight against inequality in the music industry. Est. Coventry 2017.{% endif %}{% endeditable %}
     </p>
     <div class="flex flex-wrap gap-3">
-      <a href="#programme" class="bg-boudica text-black text-sm font-black px-6 py-3 rounded hover:opacity-90 transition-opacity">See the line-up</a>
-      <a href="https://the-tin.gigkit.site/#support" class="border border-white/40 text-white text-sm font-bold px-6 py-3 rounded hover:bg-white hover:text-black transition-colors">Support Boudica</a>
+      <a href="#programme" class="bg-boudica text-black text-sm font-black px-6 py-3 rounded hover:opacity-90 transition-opacity">{% editable "boudica_cta_lineup" %}{{ site.data.snippets.boudica_cta_lineup.body | default: "See the line-up" }}{% endeditable %}</a>
+      <a href="https://the-tin.gigkit.site/#support" class="border border-white/40 text-white text-sm font-bold px-6 py-3 rounded hover:bg-white hover:text-black transition-colors">{% editable "boudica_cta_support" %}{{ site.data.snippets.boudica_cta_support.body | default: "Support Boudica" }}{% endeditable %}</a>
     </div>
   </div>
 </section>
@@ -39,7 +39,7 @@ title: Boudica Festival — A Tin Music and Arts Project
 <section id="lineup" class="bg-black border-t border-zinc-900">
   {% if site.data.settings.display.show_artists and site.data.artists.size > 0 %}
   <div class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16">
-    <p class="text-xs tracking-[0.25em] uppercase text-boudica font-bold mb-4">On stage</p>
+    <p class="text-xs tracking-[0.25em] uppercase text-boudica font-bold mb-4">{% editable "boudica_lineup_kicker" %}{{ site.data.snippets.boudica_lineup_kicker.body | default: "On stage" }}{% endeditable %}</p>
     <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-10">{{ site.data.settings.display.artists_label | default: "Line-up" }}</h2>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-zinc-900">
       {% for artist in site.data.artists %}
@@ -81,7 +81,7 @@ title: Boudica Festival — A Tin Music and Arts Project
     <p class="text-xs tracking-widest uppercase text-boudica mb-2">
       {% if programme and programme.start_date %}{{ programme.start_date | date: "%Y" }} lineup{% else %}The lineup{% endif %}
     </p>
-    <h2 class="text-3xl font-black tracking-tight mb-10">The programme</h2>
+    <h2 class="text-3xl font-black tracking-tight mb-10">{% editable "boudica_programme_heading" %}{{ site.data.snippets.boudica_programme_heading.body | default: "The programme" }}{% endeditable %}</h2>
 
     {% if programme %}
       {% assign prog_events = programme.events %}
@@ -105,10 +105,10 @@ title: Boudica Festival — A Tin Music and Arts Project
         {% endfor %}
       </div>
       {% else %}
-      <p class="text-zinc-500 text-sm">Programme events coming soon.</p>
+      <p class="text-zinc-500 text-sm">{% editable "boudica_programme_events_empty" %}{{ site.data.snippets.boudica_programme_events_empty.body | default: "Programme events coming soon." }}{% endeditable %}</p>
       {% endif %}
     {% else %}
-    <p class="text-zinc-500 text-sm">Programme information coming soon.</p>
+    <p class="text-zinc-500 text-sm">{% editable "boudica_programme_empty" %}{{ site.data.snippets.boudica_programme_empty.body | default: "Programme information coming soon." }}{% endeditable %}</p>
     {% endif %}
   </div>
 </section>
@@ -117,8 +117,8 @@ title: Boudica Festival — A Tin Music and Arts Project
 {% if programme and programme.news and programme.news.size > 0 %}
 <section id="news" class="py-16 px-4 sm:px-6 bg-zinc-950 border-t border-zinc-900">
   <div class="max-w-screen-xl mx-auto">
-    <p class="text-xs tracking-widest uppercase text-boudica mb-2">Latest</p>
-    <h2 class="text-3xl font-black tracking-tight mb-10">News</h2>
+    <p class="text-xs tracking-widest uppercase text-boudica mb-2">{% editable "boudica_news_kicker" %}{{ site.data.snippets.boudica_news_kicker.body | default: "Latest" }}{% endeditable %}</p>
+    <h2 class="text-3xl font-black tracking-tight mb-10">{% editable "boudica_news_heading" %}{{ site.data.snippets.boudica_news_heading.body | default: "News" }}{% endeditable %}</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {% for article in programme.news %}
       <a href="{{ article.url }}" class="group block bg-zinc-900 rounded-lg overflow-hidden hover:bg-zinc-800 transition-colors">
@@ -143,8 +143,8 @@ title: Boudica Festival — A Tin Music and Arts Project
       <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% editable "boudica_support_body" %}{% if site.data.snippets.boudica_support_body %}{{ site.data.snippets.boudica_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants, and fundraising to run festivals like Boudica. If you believe in equal representation in music, please consider supporting us.{% endif %}{% endeditable %}</p>
     </div>
     <div class="flex flex-col gap-3 flex-shrink-0">
-      <a href="https://the-tin.gigkit.site/#support" class="bg-tin-red text-white text-sm font-black px-8 py-3 rounded hover:bg-[#c0474d] transition-colors text-center">Donate to The Tin</a>
-      <a href="https://the-tin.gigkit.site/#newsletter" class="border border-zinc-600 text-zinc-300 text-sm font-semibold px-8 py-3 rounded hover:border-white hover:text-white transition-colors text-center">Stay in the Loop</a>
+      <a href="https://the-tin.gigkit.site/#support" class="bg-tin-red text-white text-sm font-black px-8 py-3 rounded hover:bg-[#c0474d] transition-colors text-center">{% editable "boudica_cta_donate" %}{{ site.data.snippets.boudica_cta_donate.body | default: "Donate to The Tin" }}{% endeditable %}</a>
+      <a href="https://the-tin.gigkit.site/#newsletter" class="border border-zinc-600 text-zinc-300 text-sm font-semibold px-8 py-3 rounded hover:border-white hover:text-white transition-colors text-center">{% editable "boudica_cta_newsletter" %}{{ site.data.snippets.boudica_cta_newsletter.body | default: "Stay in the Loop" }}{% endeditable %}</a>
     </div>
   </div>
 </section>

@@ -32,3 +32,47 @@ content:
   label: Support body
   type: richtext
   scope: snippet
+- key: boudica_hero_kicker
+  label: 'Hero kicker'
+  type: text
+  scope: snippet
+- key: boudica_cta_lineup
+  label: 'See the line-up button'
+  type: text
+  scope: snippet
+- key: boudica_cta_support
+  label: 'Support Boudica button'
+  type: text
+  scope: snippet
+- key: boudica_lineup_kicker
+  label: 'Line-up kicker'
+  type: text
+  scope: snippet
+- key: boudica_programme_heading
+  label: 'Programme heading'
+  type: text
+  scope: snippet
+- key: boudica_programme_events_empty
+  label: 'Programme events empty'
+  type: richtext
+  scope: snippet
+- key: boudica_programme_empty
+  label: 'Programme info empty'
+  type: richtext
+  scope: snippet
+- key: boudica_news_kicker
+  label: 'News kicker'
+  type: text
+  scope: snippet
+- key: boudica_news_heading
+  label: 'News heading'
+  type: text
+  scope: snippet
+- key: boudica_cta_donate
+  label: 'Donate button'
+  type: text
+  scope: snippet
+- key: boudica_cta_newsletter
+  label: 'Newsletter button'
+  type: text
+  scope: snippet
